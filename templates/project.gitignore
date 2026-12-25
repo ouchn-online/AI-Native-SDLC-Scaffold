@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ai-sdlc/reports/
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.yaml
+.codegraph/
+docs/context/golden/recordings/

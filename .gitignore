@@ -1,0 +1,46 @@
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# 环境变量和密钥
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.yaml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.bak
+.cache/
+
+# 测试和覆盖率报告
+coverage/
+.coverage
+htmlcov/
+
+# Verifier 报告（本地生成，不需要提交）
+verifier-report.md
+
+# 本地检查报告
+.ai-sdlc/reports/
+docs/context/golden/recordings/

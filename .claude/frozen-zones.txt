@@ -1,0 +1,16 @@
+# 冻结区域配置
+# 这些区域的改动需要额外审批，AI 智能体不应自主修改
+# 格式：glob pattern，每行一个规则
+# 以 # 开头的行是注释
+
+# 示例：支付渠道适配层（改动需要额外的渠道测试）
+# src/services/payment_gateway_adapter.py
+
+# 示例：数据库迁移历史（禁止修改已应用的迁移）
+# migrations/2020*.sql
+# migrations/2021*.sql
+
+# 示例：核心认证逻辑
+# src/auth/core/*.py
+
+# 根据你的项目实际情况，取消注释或添加新规则

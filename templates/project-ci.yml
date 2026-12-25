@@ -1,0 +1,33 @@
+name: SDLC Project Checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  project-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      # 在这里补充项目所需运行环境和依赖安装；现有 CI 保持原样。
+      - name: Check changed files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 scripts/ci_guard.py --event "$EVENT_NAME" --base "$BASE_SHA" --head "$HEAD_SHA"
+      - name: Run configured checks or task verification
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          # enforce 模式显式设置当前任务；也可在现有工作流中按分支传入。
+          SDLC_TASK: ${{ vars.SDLC_TASK }}
+        run: |
+          python3 scripts/ci_verify.py --event "$EVENT_NAME" --base "$BASE_SHA" --head "$HEAD_SHA" --task "$SDLC_TASK"

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "scene": "new",
+  "commands": {
+    "test": "python3 -m unittest discover -s tests -v",
+    "lint": "python3 scripts/lint.py",
+    "security": "",
+    "build": ""
+  },
+  "required_checks": [
+    "test",
+    "lint"
+  ],
+  "timeout_seconds": 300,
+  "collaboration": {
+    "require_human_review": false,
+    "reviewers": []
+  }
+}
